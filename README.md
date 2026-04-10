@@ -36,7 +36,7 @@ The main planning method is Monte Carlo Tree Search. The tree policy uses UCT, e
 
 ## Dependencies
 
-Python 3.11+ is recommended. Project dependencies are listed in `requirements.txt`.
+Project dependencies are listed in `requirements.txt`.
 
 ## Installation
 
@@ -130,21 +130,14 @@ Example command:
 python result_generation.py
 ```
 
-This generates:
-
-- `results/mcts_config_comparison.csv`: raw experiment table
-- `results/summary.md`: readable Markdown summary
-- `results/win_rate_heatmap.png`: win rate of each tested configuration against the reference configuration
-- `results/score_margin_heatmap.png`: average final score margin of each tested configuration against the reference configuration
-- `results/move_time_heatmap.png`: average move time for each configuration
-- `results/move_time_bar_chart.png`: move-time comparison across all tested configurations
-
 By default, the tested configurations vary over:
 
 - MCTS iterations
 - rollout depth
 
 and are compared against a fixed reference MCTS configuration.
+
+The reference MCTS configuration is 2000 iterations and 18 rollout depth.
 
 ### How to Read the Heatmaps
 
@@ -192,25 +185,6 @@ Interpretation:
 
 This heatmap helps identify the tradeoff between playing strength and computation cost.
 
-### General Interpretation of Results
-
-The most useful way to interpret the results is to look at all metrics together:
-
-- win rate measures relative playing strength
-- average score margin shows how decisively a configuration wins or loses
-- average move time measures computational cost
-
-The best practical configuration is not always the one with the highest win rate. In many cases, a slightly weaker configuration may be preferable if it is much faster.
-
-Typical patterns to expect:
-
-- higher iteration counts generally improve strength but increase runtime
-- deeper rollouts may help, but the benefit depends on the quality of the rollout policy
-- if many nearby cells are close to `0.50` win rate and near zero score margin, those configurations are probably similar in strength
-- if low-iteration or shallow-depth cells show low win rate and strongly negative score margin, those settings are clearly weaker than the reference
-
-Because the heatmaps are relative to a reference MCTS configuration, they should be interpreted as comparative diagnostics rather than absolute measures of agent quality.
-
 ## Game Record Format
 
 Saved records are JSON files with:
@@ -226,9 +200,12 @@ Each state entry contains:
 - `player`: 1-based player index for display
 - `pits`: 14-element board vector
 
-## Limitations
+## AI Usage
 
-- There is currently no automated benchmarking script producing publication-ready figures
-- There is no fixed random seed interface in the self-play script
-- Dependencies are not pinned in a `requirements.txt`
-- The current repository does not include learning-based agents or training code
+AI tools were used as development assistants during this project.
+
+- Codex was used for generating the initial `pygame` UI structure and for helping generate a basic Mancala rule implementation.
+- Claude was used to draft an initial scaffold for how MCTS could be implemented for Mancala.
+- Codex was also used for debugging and for helping generate the plots and result tables used in the experimental analysis.
+
+All AI-generated suggestions were reviewed and edited before being incorporated into the final repository.
